@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<!-- saved from url=(0098)file:///C:/Users/vishn/OneDrive/keil%20uversion/FILES/embedded_systems_portfolio_six_projects.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Embedded systems projects by Rokkam Vishnu — 8051, ATmega328P and STM32.">
+  <title>Rokkam Vishnu | Embedded Systems Portfolio</title>
+  <style>
+    :root {
+      --bg: #08111f; --panel: #101d30; --panel2: #14243a; --text: #edf4ff;
+      --muted: #9aabc2; --line: #263951; --cyan: #54d6d0; --blue: #79aaff;
+      --green: #9be6b0; --amber: #ffd27a;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: radial-gradient(circle at 80% 0%, #142b45 0, transparent 32%), var(--bg); color: var(--text); font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif; line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: auto; }
+    header { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(14px); background: #08111fdc; border-bottom: 1px solid #ffffff12; }
+    nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { font-weight: 800; letter-spacing: -.04em; font-size: 1.05rem; }
+    .brand span { color: var(--cyan); }
+    .navlinks { display: flex; gap: 24px; color: var(--muted); font-size: .92rem; }
+    .navlinks a:hover { color: var(--cyan); }
+    .hero { padding: 92px 0 78px; display: grid; grid-template-columns: 1.3fr .7fr; gap: 54px; align-items: center; }
+    .eyebrow { color: var(--cyan); text-transform: uppercase; letter-spacing: .16em; font-size: .76rem; font-weight: 800; }
+    h1 { font-size: clamp(2.7rem, 6vw, 5rem); line-height: 1.04; letter-spacing: -.06em; margin: 16px 0 20px; }
+    h1 em { color: var(--cyan); font-style: normal; }
+    .intro { max-width: 650px; color: var(--muted); font-size: 1.08rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .btn { padding: 11px 17px; border-radius: 9px; border: 1px solid var(--line); font-weight: 700; font-size: .9rem; }
+    .btn.primary { background: var(--cyan); color: #06151b; border-color: var(--cyan); }
+    .btn:hover { transform: translateY(-2px); }
+    .chipbox { border: 1px solid var(--line); background: linear-gradient(145deg, #13263c, #0d192a); border-radius: 18px; padding: 24px; box-shadow: 0 20px 60px #0004; }
+    .chipbox .chip { width: 100%; aspect-ratio: 1.25; border: 1px solid #416078; border-radius: 13px; display: grid; place-items: center; background: repeating-linear-gradient(0deg, transparent 0 23px, #ffffff08 24px), repeating-linear-gradient(90deg, transparent 0 23px, #ffffff08 24px); position: relative; }
+    .chipcore { width: 54%; height: 58%; border: 2px solid var(--cyan); border-radius: 10px; display: grid; place-items: center; color: var(--cyan); font-weight: 900; letter-spacing: .08em; box-shadow: 0 0 28px #54d6d033; }
+    .pin { position: absolute; background: var(--blue); height: 3px; width: 17%; }
+    .p1 { left: -1px; top: 25%; } .p2 { right: -1px; top: 40%; } .p3 { left: -1px; bottom: 25%; } .p4 { right: -1px; bottom: 20%; }
+    .chipcaption { color: var(--muted); font-size: .82rem; margin-top: 15px; text-align: center; }
+    section { padding: 65px 0; }
+    .sectionhead { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 26px; }
+    h2 { margin: 0; font-size: clamp(1.8rem, 4vw, 2.5rem); letter-spacing: -.045em; }
+    .sectionhead p { color: var(--muted); max-width: 470px; margin: 0; }
+    .platforms { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .platform, .project, .aboutcard { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+    .platform .num { color: var(--cyan); font-size: .78rem; font-weight: 800; letter-spacing: .1em; }
+    h3 { margin: 8px 0; font-size: 1.22rem; }
+    .platform p, .project p, .aboutcard p { color: var(--muted); margin: 0; font-size: .94rem; }
+    .platform .small { color: var(--blue); font-size: .82rem; margin-top: 16px; font-weight: 700; }
+    .projectgrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .project { display: flex; flex-direction: column; min-height: 220px; }
+    .projecttop { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .tag { border: 1px solid #49617c; color: var(--blue); padding: 4px 9px; border-radius: 999px; font-size: .72rem; white-space: nowrap; }
+    .status { color: var(--amber); border-color: #705b31; }
+    .project .meta { margin-top: auto; padding-top: 22px; display: flex; gap: 8px; flex-wrap: wrap; }
+    .meta span { font-size: .75rem; color: #b9c9dc; background: #1b2c43; border-radius: 6px; padding: 4px 8px; }
+    .note { margin-top: 18px; color: var(--muted); font-size: .86rem; }
+
+    .platform { cursor:pointer; transition:.2s ease; }
+    .platform:hover,.platform.active { border-color:var(--cyan); transform:translateY(-3px); box-shadow:0 12px 30px #0003; }
+    .platform .openhint { color:var(--cyan); font-size:.78rem; margin-top:13px; font-weight:800; }
+    .project { min-height:255px; transition:.2s ease; }
+    .project:hover { border-color:#47718a; transform:translateY(-3px); }
+    .project .open-project { margin-top:18px; align-self:flex-start; cursor:pointer; background:transparent; color:var(--cyan); border:1px solid #39717a; border-radius:8px; padding:9px 12px; font:inherit; font-size:.82rem; font-weight:800; }
+    .project-detail { margin-top:24px; padding:28px; border:1px solid #39717a; border-radius:16px; background:linear-gradient(145deg,#12283a,#0e1b2c); }
+    .project-detail[hidden],.project[hidden] { display:none; }
+    .detail-head { display:flex; align-items:flex-start; justify-content:space-between; gap:20px; }
+    .detail-head h3 { font-size:clamp(1.45rem,3vw,2rem); margin:10px 0; }
+    .detail-close { cursor:pointer; color:var(--muted); border:1px solid var(--line); background:#14243a; border-radius:8px; padding:8px 12px; font:inherit; }
+    .detail-lead { max-width:850px; font-size:1rem !important; }
+    .detail-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:22px; }
+    .detail-box { background:#0b1727a8; border:1px solid #263951; border-radius:11px; padding:17px; }
+    .detail-box h4 { color:var(--cyan); margin:0 0 9px; font-size:.9rem; }
+    .detail-box p,.detail-box li { color:var(--muted); font-size:.88rem; }
+    .detail-box ul,.detail-box ol { padding-left:19px; margin:8px 0 0; }
+    .flowline { color:#dcecff; font-weight:750; line-height:1.9; }
+    .tool-note { color:var(--muted); font-size:.83rem; margin-top:16px; }
+    .filter-label { color:var(--muted); font-size:.85rem; margin:-10px 0 18px; }
+    .project-repo-link { display:flex; align-items:center; flex-wrap:wrap; gap:12px; margin-top:18px; padding-top:18px; border-top:1px solid var(--line); }
+    .project-repo-link span { color:var(--muted); font-size:.82rem; }
+    @media(max-width:760px){.detail-grid{grid-template-columns:1fr}.detail-head{flex-direction:column}}
+
+    .aboutgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .skills { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 15px; }
+    .skills span { background: #1b2c43; color: #c9d9ed; border: 1px solid #2c4059; padding: 7px 10px; border-radius: 7px; font-size: .82rem; }
+    .contact { background: linear-gradient(120deg, #123044, #13233a); border: 1px solid #31516a; border-radius: 18px; padding: 34px; display: flex; align-items: center; justify-content: space-between; gap: 25px; }
+    .contact p { color: #b4c6d9; margin-bottom: 0; }
+    footer { padding: 28px 0; color: var(--muted); border-top: 1px solid #ffffff12; font-size: .82rem; }
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; padding-top: 65px; gap: 35px; }
+      .chipbox { max-width: 430px; }
+      .platforms { grid-template-columns: 1fr; }
+      .projectgrid, .aboutgrid { grid-template-columns: 1fr; }
+      .sectionhead, .contact { align-items: flex-start; flex-direction: column; }
+      .navlinks { gap: 12px; font-size: .8rem; }
+    }
+    @media (max-width: 430px) { .wrap { width: min(100% - 28px, 1120px); } .navlinks a:nth-child(2) { display:none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="wrap">
+      <a class="brand" href="file:///C:/Users/vishn/OneDrive/keil%20uversion/FILES/embedded_systems_portfolio_six_projects.html#home">RV<span>.</span> EMBEDDED</a>
+      <div class="navlinks">
+        <a href="file:///C:/Users/vishn/OneDrive/keil%20uversion/FILES/embedded_systems_portfolio_six_projects.html#platforms">Controllers</a><a href="file:///C:/Users/vishn/OneDrive/keil%20uversion/FILES/embedded_systems_portfolio_six_projects.html#projects">Projects</a><a href="file:///C:/Users/vishn/OneDrive/keil%20uversion/FILES/embedded_systems_portfolio_six_projects.html#about">About</a><a href="file:///C:/Users/vishn/OneDrive/keil%20uversion/FILES/embedded_systems_portfolio_six_projects.html#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="wrap hero" id="home">
+      <div>
+        <div class="eyebrow">Embedded systems portfolio</div>
+        <h1>Making hardware<br>work with <em>code.</em></h1>
+        <p class="intro">I'm Rokkam Vishnu, an Electronics and Communication Engineering student building practical embedded systems projects. This portfolio presents embedded project designs across 8051, AVR and ARM-based microcontrollers, with a focus on firmware, peripheral interfacing and practical engineering.</p>
+        <div class="actions">
+          <a class="btn primary" href="file:///C:/Users/vishn/OneDrive/keil%20uversion/FILES/embedded_systems_portfolio_six_projects.html#projects">Explore projects ↓</a>
+          <a class="btn" href="file:///C:/Users/vishn/OneDrive/keil%20uversion/FILES/embedded_systems_portfolio_six_projects.html#contact">Get in touch</a>
+        </div>
+      </div>
+      <div class="chipbox" aria-label="Microcontroller illustration">
+        <div class="chip">
+          <i class="pin p1"></i><i class="pin p2"></i><i class="pin p3"></i><i class="pin p4"></i>
+          <div class="chipcore">MCU</div>
+        </div>
+        <div class="chipcaption">SENSE&nbsp; · &nbsp;PROCESS&nbsp; · &nbsp;CONTROL</div>
+      </div>
+    </div>
+
+    <section id="platforms">
+      <div class="wrap">
+        <div class="sectionhead">
+          <div><div class="eyebrow">Microcontroller platforms</div><h2>What I build with</h2></div>
+          <p>Three platforms, three useful learning paths — from classic 8-bit controllers to modern 32-bit ARM MCUs.</p>
+        </div>
+        <div class="platforms">
+          <article class="platform active" role="button" tabindex="0" onclick="filterProjects('at89',this)"><div class="num">01 / 8-BIT</div><h3>AT89C51 · 8051</h3><p>Classic 8051 projects focused on register-level control, GPIO, timers and peripheral interfacing.</p><div class="small">2 PROJECTS · Embedded C</div><div class="openhint">Explore 2 projects ↗</div></article>
+          <article class="platform" role="button" tabindex="0" onclick="filterProjects('avr',this)"><div class="num">02 / 8-BIT AVR</div><h3>ATmega328P</h3><p>AVR projects using sensor inputs, timers, ADC and practical control applications.</p><div class="small">2 PROJECTS · AVR C</div><div class="openhint">Explore 2 projects ↗</div></article>
+          <article class="platform" role="button" tabindex="0" onclick="filterProjects('stm32',this)"><div class="num">03 / 32-BIT ARM</div><h3>STM32</h3><p>ARM Cortex-M projects involving peripheral configuration, communication and real-time control.</p><div class="small">2 PROJECTS · ARM C</div><div class="openhint">Explore 2 projects ↗</div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="wrap">
+        <div class="sectionhead">
+          <div><div class="eyebrow">Embedded systems work</div><h2>Microcontroller projects</h2></div>
+          <p>Choose a controller to see its two projects. Open any project for its objective, system design, components and firmware approach.</p>
+        </div>
+        <p class="filter-label" id="filterLabel">Showing AT89C51 projects · Select another platform above.</p>
+        <div class="projectgrid" id="projectGrid">
+          <article class="project" data-platform="at89">
+            <div class="projecttop"><span class="tag">AT89C51 · 8051</span><span class="tag status">Project profile</span></div>
+            <h3>01. Digital Temperature Monitoring System</h3>
+            <p>Measure temperature using an LM35 sensor, convert its analog output with an external ADC0804, and display the reading on a 16×2 LCD. A high-temperature condition triggers an LED and buzzer alert.</p>
+            <div class="meta"><span>LM35</span><span>ADC0804</span><span>LCD</span><span>Embedded C</span></div>
+            <button class="open-project" onclick="openProject('temperature')">Explore project details ↗</button>
+          </article>
+          <article class="project" data-platform="at89">
+            <div class="projecttop"><span class="tag">AT89C51 · 8051</span><span class="tag status">Project profile</span></div>
+            <h3>02. Digital Password Door Lock</h3>
+            <p>A keypad-based access-control prototype. The controller checks a user-entered PIN, shows the result on an LCD and drives a small servo or latch indicator after a valid entry.</p>
+            <div class="meta"><span>4×4 Keypad</span><span>LCD</span><span>Servo</span><span>GPIO</span></div>
+            <button class="open-project" onclick="openProject('lock')">Explore project details ↗</button>
+          </article>
+          <article class="project" data-platform="avr" hidden="">
+            <div class="projecttop"><span class="tag">ATmega328P · AVR</span><span class="tag status">Project profile</span></div>
+            <h3>03. Automatic Smart Irrigation System</h3>
+            <p>Monitor soil moisture and automatically control a low-voltage water pump. ADC readings and a configurable threshold help avoid watering when the soil is already moist.</p>
+            <div class="meta"><span>Soil sensor</span><span>ADC</span><span>Pump driver</span><span>Automation</span></div>
+            <button class="open-project" onclick="openProject('irrigation')">Explore project details ↗</button>
+          </article>
+          <article class="project" data-platform="avr" hidden="">
+            <div class="projecttop"><span class="tag">ATmega328P · AVR</span><span class="tag status">Project profile</span></div>
+            <h3>04. Ultrasonic Parking Assistant</h3>
+            <p>Estimate the distance to an obstacle with an HC-SR04 ultrasonic sensor. A buzzer gives increasingly frequent warnings as an object approaches the safe stopping distance.</p>
+            <div class="meta"><span>HC-SR04</span><span>Timer</span><span>Buzzer</span><span>Distance sensing</span></div>
+            <button class="open-project" onclick="openProject('parking')">Explore project details ↗</button>
+          </article>
+          <article class="project" data-platform="stm32" hidden="">
+            <div class="projecttop"><span class="tag">STM32 · ARM Cortex-M</span><span class="tag status">Project profile</span></div>
+            <h3>05. Environmental Monitoring &amp; Data Logger</h3>
+            <p>Collect temperature, humidity and pressure from a digital sensor, display live readings on an OLED and transmit formatted measurements to a computer over UART.</p>
+            <div class="meta"><span>BME280</span><span>I²C</span><span>OLED</span><span>UART</span></div>
+            <button class="open-project" onclick="openProject('environment')">Explore project details ↗</button>
+          </article>
+          <article class="project" data-platform="stm32" hidden="">
+            <div class="projecttop"><span class="tag">STM32 · ARM Cortex-M</span><span class="tag status">Project profile</span></div>
+            <h3>06. DC Motor Speed Control</h3>
+            <p>Control a DC motor with timer-generated PWM and measure its speed using an encoder. Use feedback to compare actual speed with the target speed and adjust the motor drive.</p>
+            <div class="meta"><span>PWM</span><span>Encoder</span><span>Timers</span><span>Feedback control</span></div>
+            <button class="open-project" onclick="openProject('motor')">Explore project details ↗</button>
+          </article>
+        </div>
+        <div class="project-detail" id="projectDetail" hidden="" aria-live="polite">
+          <div class="detail-head">
+            <div><div class="eyebrow" id="detailPlatform"></div><h3 id="detailTitle"></h3><p class="detail-lead" id="detailSummary"></p></div>
+            <button class="detail-close" onclick="closeProject()">Close ×</button>
+          </div>
+          <div class="detail-grid">
+            <div class="detail-box"><h4>Project objective</h4><p id="detailObjective"></p></div>
+            <div class="detail-box"><h4>Hardware components</h4><ul id="detailComponents"></ul></div>
+            <div class="detail-box"><h4>System block diagram</h4><p class="flowline" id="detailFlow"></p></div>
+            <div class="detail-box"><h4>How it works</h4><ol id="detailWorking"></ol></div>
+            <div class="detail-box"><h4>Firmware modules</h4><ul id="detailFirmware"></ul></div>
+            <div class="detail-box"><h4>What this project demonstrates</h4><ul id="detailSkills"></ul></div>
+            <div class="detail-box"><h4>Testing plan</h4><ul id="detailTesting"></ul></div>
+            <div class="detail-box"><h4>Possible improvements</h4><ul id="detailFuture"></ul></div>
+          </div>
+          <p class="tool-note" id="detailTools"></p>
+          <div class="project-repo-link">
+            <a class="btn primary" href="https://github.com/rokkamvishnu13/Embedded-system-portfolio" target="_blank" rel="noopener noreferrer">
+              View project files on GitHub ↗
+            </a>
+            <span>Repository link for source code and project documentation.</span>
+          </div>
+        </div>
+        <p class="note">Project descriptions explain the intended design and implementation. Add real circuit files, source code, photographs and measured test results as each build is completed. Do not label a project as tested or completed before verifying it.</p>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="sectionhead"><div><div class="eyebrow">A little about me</div><h2>Learning by building</h2></div></div>
+        <div class="aboutgrid">
+          <div class="aboutcard"><h3>My focus</h3><p>I'm developing a foundation in C programming, digital electronics, microprocessor and microcontroller systems, and practical firmware development. My goal is to understand how software interacts with real hardware.</p></div>
+          <div class="aboutcard"><h3>Tools &amp; technologies</h3><p>This list will be updated as I gain hands-on experience.</p><div class="skills"><span>C</span><span>Embedded C</span><span>8051</span><span>ATmega328P</span><span>STM32</span><span>Arduino</span><span>Tinkercad</span><span>STM32CubeIDE</span><span>Git &amp; GitHub</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="contact">
+          <div><div class="eyebrow">Connect</div><h2>Let's talk embedded systems.</h2><p>Open to learning opportunities, project collaboration and embedded systems internships.</p></div>
+          <div class="actions">
+            <a class="btn primary" href="https://github.com/rokkamvishnu13/Embedded-system-portfolio" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
+            <a class="btn" href="mailto:your-email@example.com">Email ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap">© <span id="year">2026</span> Rokkam Vishnu · Embedded Systems Portfolio</div></footer>
+
+  <script>
+    const projectData = {
+      temperature: {
+        platform:"AT89C51 · 8051", title:"01. Digital Temperature Monitoring System",
+        summary:"A digital temperature monitor that senses the surrounding temperature, converts the sensor signal into digital data and presents the result to the user.",
+        objective:"Read the analog output of an LM35 temperature sensor, convert it into a digital value using an external ADC0804, and display the temperature on a 16×2 LCD. Give a visible and audible warning when a chosen temperature limit is crossed.",
+        components:["AT89C51 microcontroller","LM35 analog temperature sensor","ADC0804 8-bit analog-to-digital converter","16×2 LCD display","LED and buzzer for high-temperature warning","Regulated power supply and required resistors/capacitors"],
+        flow:"LM35 → ADC0804 → AT89C51 → 16×2 LCD + LED / buzzer",
+        working:["LM35 produces an analog voltage proportional to temperature.","ADC0804 converts the analog voltage into an 8-bit digital value.","AT89C51 reads the ADC output and calculates an approximate temperature using the configured ADC reference and scaling.","The LCD displays the temperature; the controller compares it with a preset limit and activates the alert when required."],
+        firmware:["LCD initialization and command/data routines","ADC0804 read and conversion routine","Temperature calculation and display formatting","Threshold comparison and alert control"],
+        skills:["External ADC interfacing with an 8051","LCD interfacing and GPIO control","Sensor signal conversion and threshold logic","Modular Embedded C programming"],
+        testing:["Check ADC output at multiple known input voltages.","Compare displayed temperature with a reference thermometer at several points.","Verify alert activation below, at and above the configured threshold.","Check stable LCD updates and power-on behavior."],
+        future:["Add calibration to improve the temperature estimate.","Add minimum/maximum temperature recording.","Add a menu to change the alert threshold."],
+        tools:"Development: Keil µVision with the C51 toolchain. Circuit design/simulation: Proteus. AT89C51 has no built-in ADC, so an external ADC0804 is included."
+      },
+      lock: {
+        platform:"AT89C51 · 8051", title:"02. Digital Password Door Lock",
+        summary:"A keypad-based electronic access-control demonstrator that checks a PIN and provides a controlled unlock indication.",
+        objective:"Accept a numeric password through a matrix keypad, compare it with a stored PIN and operate a small servo or low-voltage latch demonstrator only when the entered PIN is correct.",
+        components:["AT89C51 microcontroller","4×4 matrix keypad","16×2 LCD","Small servo motor or low-voltage latch indicator","Buzzer and status LEDs","Regulated supply; separate actuator supply if required"],
+        flow:"4×4 Keypad → AT89C51 → PIN validation → LCD + Servo / status alert",
+        working:["The controller scans keypad rows and columns to detect a pressed key.","Entered digits are stored in a buffer and shown as masked characters or prompts on the LCD.","After confirmation, firmware compares the entry with the stored PIN.","A valid PIN activates the servo/latch indicator for a limited time; an invalid PIN produces an error message and optional buzzer alert."],
+        firmware:["Keypad row/column scanning and debounce","PIN input buffer and comparison logic","LCD status and prompt functions","Servo pulse generation and invalid-attempt handling"],
+        skills:["Matrix keypad interfacing","Digital input scanning and debouncing","Conditional logic and state-machine design","Actuator control and user-interface design"],
+        testing:["Test every keypad key and confirm correct key mapping.","Try valid and invalid PIN entries.","Check incomplete entries and repeated key presses.","Verify that the actuator returns to the locked state after the unlock interval."],
+        future:["Allow PIN changes through an administrator sequence.","Add a limited lockout after repeated incorrect attempts.","Store access events in external non-volatile memory."],
+        tools:"Development: Keil µVision C51. Simulation: Proteus. Use a low-voltage demonstrator; do not connect a student prototype directly to a real door lock or mains wiring."
+      },
+      irrigation: {
+        platform:"ATmega328P · AVR", title:"03. Automatic Smart Irrigation System",
+        summary:"A small automatic watering controller that uses soil-moisture readings to decide when a low-voltage pump should run.",
+        objective:"Measure soil moisture using an analog sensor and use the ATmega328P ADC to control a pump through a suitable transistor or MOSFET driver. Provide clear status feedback so the watering decision can be understood.",
+        components:["ATmega328P development board or Arduino Uno","Analog soil-moisture sensor","Low-voltage DC water pump","Logic-level MOSFET or suitable driver module","Flyback diode where required by the pump/driver design","LED indicators; optional 16×2 LCD"],
+        flow:"Soil-moisture sensor → ATmega328P ADC → threshold / control logic → pump driver → pump",
+        working:["The sensor produces an analog signal related to soil moisture.","The ADC samples the sensor output and firmware applies calibrated dry/wet thresholds.","When soil is drier than the set point, the controller switches on the pump through the driver.","When the target moisture condition is reached, the controller switches the pump off and updates the status indicator."],
+        firmware:["ADC initialization and sensor sampling","Sensor calibration and threshold mapping","Pump-driver output control","Periodic sampling, status display and safety timeout"],
+        skills:["AVR ADC configuration and analog sensing","Sensor calibration and threshold selection","MOSFET/driver interfacing","Automation logic and safe output control"],
+        testing:["Record sensor values in dry, damp and wet soil.","Choose thresholds from observed calibrated readings.","Verify pump switching with a safe low-voltage supply.","Test sensor disconnection and a maximum pump run-time timeout."],
+        future:["Add a water-level sensor to protect the pump from dry running.","Add manual/automatic operating modes.","Send readings to a phone or dashboard using an added communication module."],
+        tools:"Development options: Microchip Studio with AVR-GCC, avr-gcc toolchain, or Arduino IDE for an Arduino Uno-based prototype. Keil µVision is not the normal development environment for ATmega328P."
+      },
+      parking: {
+        platform:"ATmega328P · AVR", title:"04. Ultrasonic Parking Assistant",
+        summary:"A proximity-warning system that estimates the gap between a vehicle model and an obstacle, then communicates the distance through buzzer patterns.",
+        objective:"Measure obstacle distance with an HC-SR04 ultrasonic sensor. Use timing functions on the ATmega328P to measure the echo pulse and provide a warning whose rate increases as the obstacle gets closer.",
+        components:["ATmega328P development board or Arduino Uno","HC-SR04 ultrasonic distance sensor","Piezo buzzer","LED indicators","Optional 16×2 LCD or small OLED","Breadboard, jumpers and regulated supply"],
+        flow:"HC-SR04 trigger / echo → ATmega328P timer measurement → distance calculation → buzzer / display",
+        working:["The controller sends a short trigger pulse to the ultrasonic sensor.","The sensor emits an ultrasonic burst and raises its Echo output for a duration related to round-trip travel time.","The controller measures the Echo pulse width and estimates distance using the speed of sound.","Firmware maps distance bands to slow beeps, faster beeps and a near-obstacle warning."],
+        firmware:["Trigger-pulse generation","Echo pulse-width measurement using timer or interrupt logic","Distance calculation and invalid-reading handling","Buzzer pattern and optional display update"],
+        skills:["Digital timing and pulse measurement","Ultrasonic sensor interfacing","Timer/interrupt use","Real-time feedback and boundary handling"],
+        testing:["Compare readings against a ruler at several distances.","Test different obstacle surfaces and angles.","Check behavior when no echo is received.","Verify that warning intervals change at the selected distance bands."],
+        future:["Add multiple distance sensors for wider coverage.","Add a visual distance bar on an OLED.","Filter noisy readings to reduce unstable buzzer changes."],
+        tools:"Development options: Microchip Studio / AVR-GCC or Arduino IDE for an Arduino Uno-based prototype. Keil µVision is not the normal development environment for ATmega328P."
+      },
+      environment: {
+        platform:"STM32 · ARM Cortex-M", title:"05. Environmental Monitoring & Data Logger",
+        summary:"A compact monitoring node that reads environmental conditions, displays them locally and streams readings to a computer for logging.",
+        objective:"Read temperature, humidity and pressure from a BME280 sensor over I²C, show the values on an OLED and transmit formatted measurements over UART for PC-side logging.",
+        components:["STM32 development board (for example, STM32F103C8T6)","BME280 temperature / humidity / pressure sensor","I²C OLED display","USB-to-UART connection or onboard virtual COM port","Decoupling capacitors and suitable regulated supply"],
+        flow:"BME280 → I²C → STM32 → OLED display; STM32 → UART → PC data log",
+        working:["STM32 initializes its system clock, GPIO, I²C and UART peripherals.","Firmware reads the BME280 sensor registers and checks whether communication succeeded.","The controller formats temperature, humidity and pressure values for the OLED.","At a fixed interval, the controller sends a CSV-style line over UART so a computer can save the readings."],
+        firmware:["Clock, GPIO and peripheral initialization","I²C sensor communication and error checks","OLED display driver and formatted data output","UART transmit routine and periodic sampling scheduler"],
+        skills:["STM32 peripheral configuration","I²C and UART communication","Sensor integration and data formatting","Modular firmware and error handling"],
+        testing:["Check the sensor identity and successful I²C acknowledgement.","Compare readings with a known environmental reference where available.","Verify OLED updates and UART output at the selected baud rate.","Test sensor-disconnect and communication-error handling."],
+        future:["Add an RTC for date/time-stamped records.","Save measurements to an SD card.","Add threshold alarms or a wireless telemetry module."],
+        tools:"Development: STM32CubeIDE or Keil MDK-ARM / µVision with the appropriate STM32 device support pack. Confirm board and sensor voltage compatibility before wiring."
+      },
+      motor: {
+        platform:"STM32 · ARM Cortex-M", title:"06. DC Motor Speed Control",
+        summary:"A motor-control demonstrator that adjusts motor drive using PWM and measures actual rotation with an encoder for speed feedback.",
+        objective:"Generate PWM using an STM32 timer to control a DC motor through a driver stage. Read encoder pulses to estimate actual motor speed and compare it with a requested setpoint.",
+        components:["STM32 development board (for example, STM32F103C8T6)","Low-voltage DC motor with encoder","Suitable H-bridge motor driver such as TB6612FNG, selected for motor current","External motor supply matched to the motor","Potentiometer or serial input for speed setpoint","Optional OLED / LCD for target and measured speed"],
+        flow:"Speed setpoint → STM32 control logic → timer PWM → motor driver → motor; encoder → timer input → speed feedback",
+        working:["The user selects a target speed using a potentiometer or serial command.","An STM32 timer generates PWM to set the motor driver's effective output.","Encoder pulses are counted over a known time interval to estimate actual motor speed.","Firmware compares target and measured speed and adjusts PWM; a simple proportional controller can be added after open-loop operation is verified."],
+        firmware:["PWM timer configuration and duty-cycle update","Encoder pulse counting using timer encoder mode or interrupts","Periodic speed calculation and setpoint handling","Feedback controller, limits and motor-stop safety logic"],
+        skills:["Timer-based PWM generation","Encoder interfacing and speed estimation","Interrupts and periodic control loops","Motor-driver interfacing and feedback control"],
+        testing:["Verify PWM frequency and duty-cycle changes without the motor connected.","Check encoder counts by rotating the shaft a known amount.","Test open-loop speed changes at safe low voltage.","Compare target and measured speed under different loads and tune the controller."],
+        future:["Implement and tune a PI/PID speed controller.","Add direction control and acceleration ramps.","Add overcurrent or stall detection if supported by the driver/sensing hardware."],
+        tools:"Development: STM32CubeIDE or Keil MDK-ARM / µVision. Select a motor driver based on motor rated voltage and stall current; never power a motor directly from an STM32 GPIO pin."
+      }
+    };
+
+    function filterProjects(platform, card) {
+      document.querySelectorAll('.platform').forEach(p => p.classList.remove('active'));
+      card.classList.add('active');
+      document.querySelectorAll('.project').forEach(p => p.hidden = p.dataset.platform !== platform);
+      const names = {at89:'AT89C51', avr:'ATmega328P', stm32:'STM32'};
+      document.getElementById('filterLabel').textContent = 'Showing ' + names[platform] + ' projects · Select another platform above.';
+      closeProject();
+      document.getElementById('projects').scrollIntoView({behavior:'smooth',block:'start'});
+    }
+    function fillList(id, values) {
+      const list = document.getElementById(id);
+      list.innerHTML = '';
+      values.forEach(value => { const li = document.createElement('li'); li.textContent = value; list.appendChild(li); });
+    }
+    function openProject(key) {
+      const p = projectData[key]; if (!p) return;
+      document.getElementById('detailPlatform').textContent = p.platform;
+      document.getElementById('detailTitle').textContent = p.title;
+      document.getElementById('detailSummary').textContent = p.summary;
+      document.getElementById('detailObjective').textContent = p.objective;
+      document.getElementById('detailFlow').textContent = p.flow;
+      document.getElementById('detailTools').textContent = p.tools;
+      fillList('detailComponents',p.components); fillList('detailWorking',p.working);
+      fillList('detailFirmware',p.firmware); fillList('detailSkills',p.skills);
+      fillList('detailTesting',p.testing); fillList('detailFuture',p.future);
+      const panel = document.getElementById('projectDetail'); panel.hidden = false;
+      panel.scrollIntoView({behavior:'smooth',block:'start'});
+    }
+    function closeProject(){ document.getElementById('projectDetail').hidden = true; }
+  </script>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+
+</body></html>
